@@ -1,5 +1,5 @@
 const DS = window.PixelmWeDesignSystem_3213c3;
-const IMG = 'assets/images/';
+const IMG = '';
 const NAV = [['games', 'Games'], ['tools', 'Tools'], ['ueber', 'Über'], ['kontakt', 'Kontakt']];
 
 function Icon({ n, s = 20 }) {
