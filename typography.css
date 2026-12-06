@@ -1,0 +1,33 @@
+/* Type scale copied from the Startux X style guide (Onest; size / line-height). */
+:root{
+  --font-sans:'Onest',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --fw-regular:400; /* @kind font */
+  --fw-medium:500; /* @kind font */
+  --fw-semibold:600; /* @kind font */
+  --fw-bold:700; /* @kind font */
+
+  --display-1-size:66px;--display-1-lh:1.152em;
+  --display-2-size:54px;--display-2-lh:1.222em;
+  --display-3-size:38px;--display-3-lh:1.263em;
+  --display-4-size:28px;--display-4-lh:1.429em;
+
+  --h1-size:54px;--h1-lh:1.222em;
+  --h2-size:38px;--h2-lh:1.316em;
+  --h3-size:24px;--h3-lh:1.417em;
+  --h4-size:22px;--h4-lh:1.273em;
+  --h5-size:18px;--h5-lh:1.333em;
+  --h6-size:16px;--h6-lh:1.375em;
+
+  --body-lg-size:24px;--body-lg-lh:1.583em;
+  --body-size:18px;--body-lh:1.667em;
+  --body-sm-size:14px;--body-sm-lh:1.714em;
+
+  --text-400-size:24px;--text-400-lh:1.083em;
+  --text-300-size:20px;--text-300-lh:1.1em;
+  --text-200-size:18px;--text-200-lh:1.111em;
+  --text-100-size:16px;--text-100-lh:1.125em;
+
+  --blockquote-size:18px;--blockquote-lh:30px;
+  --letter-heading:-0.01em;
+  --letter-caps:0.08em;
+}
