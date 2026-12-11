@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kombüse – das Cockpit für deine Bude · Pixelmöwe</title>
+<meta name="description" content="Kombüse: Schichtplan, Lager mit Barcode-Scan, Treuekarte, Termine und Fristen für Cafés, Kioske und kleine Läden. Jetzt die Demo testen und Feedback geben.">
+<link rel="icon" type="image/png" href="kombuese-icon.png">
+
+<style>
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(fonts/poppins-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(fonts/poppins-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(fonts/poppins-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Silkscreen;font-display:swap;src:url(fonts/silkscreen-latin-400-normal.woff2) format('woff2')}
+:root{--surface:#faf7f2;--raised:#fff;--sunken:#f1ece3;--ink:#0b0d2e;--muted:#565b78;--line:#e3ddd2;--line-strong:#8a8596;--brand:#ff8c1a;--brand-hover:#ffa24a;--on-brand:#160700;--brand-text:#b35500;--brand-soft:#ffe8d1;--night:#010217;--success:#17603e;--success-soft:#dff3e8;--danger:#a52a22;--danger-soft:#fbe3e0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);color:var(--ink);font-size:16px;line-height:26px;-webkit-font-smoothing:antialiased}
+a{color:var(--brand-text)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.px{display:inline-block;width:10px;height:10px;background:var(--brand);flex:none}
+.eyebrow{font-size:12px;line-height:16px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand-text);display:flex;align-items:center;gap:8px}
+.btn{font:inherit;font-weight:700;font-size:16px;min-height:48px;padding:0 24px;border-radius:12px;border:2px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer}
+.btn-primary{background:var(--brand);color:var(--on-brand)}.btn-primary:hover{background:var(--brand-hover)}
+.btn-secondary{background:transparent;color:var(--ink);border-color:var(--line-strong)}.btn-secondary:hover{background:var(--sunken)}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--brand-text);outline-offset:2px}
+header{background:var(--night);color:#fff}
+header .wrap{display:flex;align-items:center;gap:12px;height:64px}
+header img{width:36px;height:36px;border-radius:50%}
+.brand{font-weight:700;font-size:18px}.brand span{color:var(--brand)}
+.sep{width:1px;height:24px;background:#23275a}.tool{color:#aab0c4;font-size:15px}
+header nav{margin-left:auto}header nav a{color:#fff;text-decoration:none;font-size:15px;font-weight:500}
+.hero{padding:56px 0 40px}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:40px}
+.hero-txt{flex:1 1 380px;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:44px;line-height:52px;font-weight:700;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--brand-text);display:block}
+.lead{margin:0;font-size:18px;line-height:28px;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.note{font-size:14px;line-height:20px;color:var(--muted)}
+.video{flex:1 1 440px;border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--night);border:2px solid var(--night);background:var(--night);aspect-ratio:16/9}
+.video video{width:100%;height:100%;display:block;object-fit:cover}
+section{padding:40px 0}
+h2{margin:0 0 8px;font-size:30px;line-height:38px}
+.sub{margin:0 0 28px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--raised);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 2px rgba(11,13,46,.06),0 4px 16px rgba(11,13,46,.06)}
+.card h3{margin:0;font-size:18px;line-height:26px}.card p{margin:0;color:var(--muted);font-size:15px;line-height:23px}
+.ic{width:40px;height:40px;border-radius:12px;background:var(--brand-soft);color:var(--brand-text);display:inline-flex;align-items:center;justify-content:center}
+.ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.step{background:var(--sunken);border-radius:18px;padding:24px;position:relative}
+.step::before{counter-increment:s;content:counter(s);font-family:Silkscreen,monospace;font-size:28px;color:var(--brand-text);display:block;margin-bottom:8px}
+.step h3{margin:0 0 4px;font-size:18px}.step p{margin:0;color:var(--muted);font-size:15px;line-height:23px}
+.feedback{background:var(--night);color:#fff;border-radius:24px;padding:40px;box-shadow:6px 6px 0 var(--brand)}
+.feedback h2{color:#fff}.feedback .sub{color:#c9cde0}
+form{display:grid;gap:20px}
+.field{display:flex;flex-direction:column;gap:6px}
+label,.legend{font-size:15px;font-weight:500}
+.hint{font-size:13px;line-height:18px;color:#aab0c4}
+input[type=text],input[type=email],select,textarea{font:inherit;font-size:16px;border-radius:12px;border:1.5px solid #6a70b0;background:#10133a;color:#fff;padding:12px 16px;width:100%}
+textarea{min-height:96px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#8f95b5}
+.choices{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
+.choices label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid #6a70b0;border-radius:12px;cursor:pointer;font-weight:500}
+.choices input{accent-color:#ff8c1a;width:18px;height:18px}
+.choices label:has(input:checked){background:#ff8c1a;border-color:#ff8c1a;color:#160700}
+.tester{border-top:1px solid #23275a;padding-top:20px;display:grid;gap:14px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:20px;font-weight:400;color:#c9cde0}
+.check input{width:20px;height:20px;margin-top:1px;accent-color:#ff8c1a;flex:none}
+.check a{color:#ffb066}
+.msg{border-radius:12px;padding:14px 16px;font-weight:500}
+.msg.ok{background:#0f2e22;color:#4fd18f}.msg.err{background:#3a1418;color:#ff7a6e}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+footer{padding:32px 0 48px;font-family:Silkscreen,monospace;font-size:12px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:20px}
+footer a{color:var(--muted)}
+@media (max-width:640px){h1{font-size:34px;line-height:42px}.feedback{padding:24px}.tool,.sep{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<img src="kombuese-icon.png" alt="">
+<span class="brand">Pixel<span>möwe</span></span><span class="sep"></span><span class="tool">Kombüse</span>
+<nav><a href="#feedback">Feedback geben</a></nav>
+</div>
+</header>
+
+<main>
+<div class="hero">
+<div class="wrap">
+<div class="hero-txt">
+<span class="eyebrow"><span class="px"></span>Demo · Wir suchen Testläden</span>
+<h1>Kombüse.<em>Das Cockpit für deine Bude.</em></h1>
+<p class="lead">Schichtplan, Lager mit Barcode-Scan, digitale Treuekarte, Termine und Fristen – alles an einem Ort. Gebaut für Cafés, Kioske und kleine Läden.</p>
+<p class="lead">Noch ist Kombüse eine Demo. Bevor ich weiterbaue, will ich von dir wissen: <strong style="color:var(--ink)">Würde dir das im Alltag wirklich Zeit sparen?</strong></p>
+<div class="actions">
+<a class="btn btn-primary" href="kombuese-demo.html" target="_blank" rel="noopener">Demo jetzt ausprobieren</a>
+<a class="btn btn-secondary" href="#feedback">Feedback geben</a>
+</div>
+<span class="note">Kein Download, keine Anmeldung. Die Demo läuft in deinem Browser, deine Eingaben bleiben auf deinem Gerät.</span>
+</div>
+<div class="video">
+<video src="kombuese-promo.mp4" poster="kombuese-banner.jpg" autoplay muted loop playsinline controls aria-label="Kurzes Video: So sieht Kombüse aus"></video>
+</div>
+</div>
+</div>
+
+<section>
+<div class="wrap">
+<span class="eyebrow"><span class="px"></span>Was drin ist</span>
+<h2>Ein Dashboard statt Zettelwirtschaft</h2>
+<p class="sub">Alle Bereiche greifen ineinander. Was du irgendwo änderst, siehst du sofort auf der Übersicht.</p>
+<div class="grid">
+<div class="card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></span><h3>Schichtplan</h3><p>Zeiten frei wählbar, Krankmeldung mit einem Tipp. Offene Schichten siehst du sofort in Rot.</p></div>
+<div class="card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></span><h3>Lager mit Scan</h3><p>Lieferungen per Barcode-Scanner oder Handy-Kamera buchen. Jede Bewegung landet im Protokoll.</p></div>
+<div class="card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/></svg></span><h3>Treuekarte digital</h3><p>Stempel mit einem Tipp, bei 10 gibt's was aufs Haus. Kein Papier, keine verlorenen Karten.</p></div>
+<div class="card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><h3>Termine</h3><p>Lieferungen, Abholungen, Übergaben – eintragen, bestätigen, erledigt.</p></div>
+<div class="card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><h3>Fristen</h3><p>Steuer, Versicherung, Verträge: Kombüse zeigt dir rechtzeitig, was bald fällig ist.</p></div>
+<div class="card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M10.5 18h3"/></svg></span><h3>Läuft überall</h3><p>Am Laptop, Tablet hinter der Theke oder am Handy – direkt im Browser.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<span class="eyebrow"><span class="px"></span>So läuft der Test</span>
+<h2>In 5 Minuten dabei</h2>
+<p class="sub">Du musst nichts installieren und nichts bezahlen.</p>
+<div class="steps">
+<div class="step"><h3>Demo öffnen</h3><p>Ein Klick auf „Demo jetzt ausprobieren“ – fertig. Es sind Beispieldaten eines Cafés drin.</p></div>
+<div class="step"><h3>Rumklicken</h3><p>Plan eine Schicht, scanne einen Test-Code, gib einen Stempel. Kaputt machen kannst du nichts.</p></div>
+<div class="step"><h3>Ehrlich sagen, was du denkst</h3><p>Unten ein paar kurze Fragen beantworten. Auch „brauch ich nicht“ hilft mir weiter.</p></div>
+</div>
+</div>
+</section>
+
+<section id="feedback">
+<div class="wrap">
+<div class="feedback">
+<span class="eyebrow" style="color:#ff8c1a"><span class="px"></span>Dein Feedback</span>
+<h2>Würde dir Kombüse den Alltag erleichtern?</h2>
+<p class="sub">Dauert keine 2 Minuten. Jede Antwort hilft mir, das Tool so zu bauen, dass es wirklich passt.</p>
+<form id="fb" novalidate>
+<div class="cols">
+<div class="field"><label for="laden">Was für eine Bude hast du?</label>
+<select id="laden" name="laden"><option value="">Bitte wählen</option><option>Café / Bistro</option><option>Kiosk / Späti</option><option>Einzelhandel</option><option>Studio / Salon</option><option>Ich arbeite in einem Laden</option><option>Etwas anderes</option></select></div>
+<div class="field"><span class="legend" id="nutzen-l">Würdest du so etwas nutzen?</span>
+<div class="choices" role="radiogroup" aria-labelledby="nutzen-l">
+<label><input type="radio" name="nutzen" value="Ja, sofort"> Ja, sofort</label>
+<label><input type="radio" name="nutzen" value="Vielleicht"> Vielleicht</label>
+<label><input type="radio" name="nutzen" value="Eher nicht"> Eher nicht</label>
+</div></div>
+</div>
+<div class="field"><label for="zeitfresser">Was ist dein größter Zeitfresser im Laden?</label>
+<textarea id="zeitfresser" name="zeitfresser" placeholder="z. B. Schichtplan abstimmen, Bestellungen, Inventur …"></textarea></div>
+<div class="field"><label for="fehlt">Was fehlt dir in Kombüse – oder was ist überflüssig?</label>
+<textarea id="fehlt" name="fehlt" placeholder="Alles ist willkommen, auch Kritik."></textarea></div>
+<div class="tester">
+<span class="legend">Lust, Testladen zu werden? <span class="hint">(freiwillig)</span></span>
+<span class="hint">Testläden bekommen neue Versionen als Erste und können mitbestimmen, was als Nächstes kommt.</span>
+<div class="field"><label for="email">E-Mail-Adresse</label>
+<input type="email" id="email" name="email" placeholder="du@deinladen.de" autocomplete="email"></div>
+<label class="check"><input type="checkbox" id="consent" name="consent" value="ja"> <span>Ich bin einverstanden, dass Pixelmöwe mich per E-Mail zum Test von Kombüse kontaktiert. Ich kann das jederzeit widerrufen. Mehr in der <a href="../datenschutz.html">Datenschutzerklärung</a>.</span></label>
+</div>
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<div><button class="btn btn-primary" type="submit">Feedback senden</button></div>
+<div id="msg" role="status"></div>
+</form>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap"><span>Pixelmöwe · Hamburg · Kombüse Demo</span><span><a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></span></div>
+</footer>
+
+<script>
+/* ===== EINSTELLUNG =====
+   Trag hier die Adresse deines Formular-Dienstes ein, z. B. von Formspree:
+   https://formspree.io/f/xxxxxxx
+   Solange hier nichts steht, öffnet "Feedback senden" stattdessen eine E-Mail an FALLBACK_EMAIL. */
+var FORM_ENDPOINT = '';
+var FALLBACK_EMAIL = 'hallo@pixelmoewe.de';
+
+(function () {
+  var form = document.getElementById('fb'), msg = document.getElementById('msg');
+  function show(text, ok) { msg.className = 'msg ' + (ok ? 'ok' : 'err'); msg.textContent = text; }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var fd = new FormData(form);
+    if (fd.get('_gotcha')) return;
+    var any = ['laden', 'nutzen', 'zeitfresser', 'fehlt'].some(function (k) { return (fd.get(k) || '').trim(); });
+    if (!any) { show('Beantworte bitte mindestens eine Frage.', false); return; }
+    var mail = (fd.get('email') || '').trim();
+    if (mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { show('Bitte prüf deine E-Mail-Adresse.', false); return; }
+    if (mail && !fd.get('consent')) { show('Setz bitte den Haken, damit ich dich zum Test kontaktieren darf.', false); return; }
+    if (!mail) fd.delete('consent');
+    var data = {}; fd.forEach(function (v, k) { if (k !== '_gotcha' && String(v).trim()) data[k] = v; });
+    if (!FORM_ENDPOINT) {
+      var body = Object.keys(data).map(function (k) { return k + ': ' + data[k]; }).join('\n');
+      location.href = 'mailto:' + FALLBACK_EMAIL + '?subject=' + encodeURIComponent('Feedback zu Kombüse') + '&body=' + encodeURIComponent(body);
+      show('Dein E-Mail-Programm öffnet sich – einfach noch auf Senden tippen. Danke!', true);
+      return;
+    }
+    var btn = form.querySelector('button'); btn.disabled = true; btn.textContent = 'Wird gesendet …';
+    fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) {
+        if (!r.ok) throw new Error();
+        form.reset(); show('Danke dir! Dein Feedback ist angekommen – das hilft mir richtig weiter.', true);
+      })
+      .catch(function () { show('Das hat leider nicht geklappt. Versuch es bitte gleich nochmal.', false); })
+      .then(function () { btn.disabled = false; btn.textContent = 'Feedback senden'; });
+  });
+})();
+</script>
+</body>
+</html>
