@@ -115,6 +115,18 @@ function Tools() {
             </div>
           ))}
         </div>
+        <div className="komb rv">
+          <a className="komb-img" href="kombuese/" aria-label="Kombüse-Demo öffnen"><img src="kombuese/kombuese-banner.jpg" alt="Kombüse auf einem Laptop im Café" loading="lazy" /></a>
+          <div className="komb-txt">
+            <Label>Neu · Demo zum Testen</Label>
+            <h3 className="card-h" style={{ marginTop: 20 }}><span className="sq"></span>Kombüse – das Cockpit für deine Bude</h3>
+            <p>Schichtplan, Lager mit Barcode-Scan, digitale Treuekarte, Termine und Fristen in einem Dashboard. Noch ist Kombüse eine Demo: Probier sie aus und sag mir ehrlich, ob sie dir den Alltag erleichtern würde.</p>
+            <div className="komb-btns">
+              <DS.Button variant="accent" href="kombuese/" iconRight={<Icon n="arrow-right" s={18} />}>Demo ausprobieren</DS.Button>
+              <DS.Button variant="secondary" href="kombuese/#feedback">Feedback geben</DS.Button>
+            </div>
+          </div>
+        </div>
         <div className="ask rv">
           <div className="ask-in">
             <div className="ask-txt">

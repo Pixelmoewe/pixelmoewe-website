@@ -142,3 +142,10 @@ html{scroll-behavior:auto}
 .anim .rv,.anim .stair i{opacity:1;transform:none}
 .hero-harbor img,.hero-frame,.hero-body{transform:none}.hero-body{opacity:1}
 }
+
+.komb{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center;gap:clamp(24px,4vw,48px);background:var(--surface-card);border:1px solid var(--neutral-300);border-radius:var(--radius-xl);padding:clamp(16px,2.5vw,28px);box-shadow:var(--shadow-03)}
+.komb-img{display:block;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:16/9;border:2px solid var(--night);box-shadow:6px 6px 0 var(--moewe-orange)}
+.komb-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s var(--ease-out)}
+.komb-img:hover img{transform:scale(1.03)}
+.komb-txt p{margin:16px 0 28px}
+.komb-btns{display:flex;flex-wrap:wrap;gap:12px}
