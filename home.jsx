@@ -91,6 +91,15 @@ const TOOLS = [
   ['package', 'Tracker & mehr', 'Lager, Bestellungen, Aufgaben – angepasst an die Abläufe in deiner Bude.']
 ];
 
+const PLAN_FILE = 'jahresplaner/pixelmoewe-jahresplaner-2027.html';
+// Lädt die Planer-Datei herunter, statt sie zu öffnen (DS.Button kennt kein download-Attribut)
+const downloadPlan = (e) => {
+  e.preventDefault();
+  const a = document.createElement('a');
+  a.href = PLAN_FILE; a.download = 'Pixelmoewe-Jahresplaner-2027.html';
+  document.body.appendChild(a); a.click(); a.remove();
+};
+
 function Tools() {
   return (
     <section id="tools" className="sec warm" data-screen-label="Tools">
@@ -124,6 +133,18 @@ function Tools() {
             <div className="komb-btns">
               <DS.Button variant="accent" href="kombuese/" iconRight={<Icon n="arrow-right" s={18} />}>Demo ausprobieren</DS.Button>
               <DS.Button variant="secondary" href="kombuese/#feedback">Feedback geben</DS.Button>
+            </div>
+          </div>
+        </div>
+        <div className="komb rv">
+          <a className="komb-img" href="jahresplaner/" aria-label="Jahresplaner online ansehen"><img src="jahresplaner/jahresplaner-banner.jpg" alt="Der Pixelmöwe-Jahresplaner im Pixel- und im Modern-Design" loading="lazy" /></a>
+          <div className="komb-txt">
+            <Label>Neu · Kostenlos</Label>
+            <h3 className="card-h" style={{ marginTop: 20 }}><span className="sq"></span>Jahresplaner 2027</h3>
+            <p>Ziele, Lebensbereiche und kleine 5-Minuten-Schritte – jeden Tag ein Pixel. Mit Ziele-Bingo, Statistik, Merkliste, Pixel- oder Modern-Design und Tag/Nacht. Läuft einfach im Browser, ohne Konto. Deine Daten bleiben bei dir.</p>
+            <div className="komb-btns">
+              <DS.Button variant="accent" href={PLAN_FILE} onClick={downloadPlan} iconLeft={<Icon n="download" s={18} />}>Kostenlos herunterladen</DS.Button>
+              <DS.Button variant="secondary" href="jahresplaner/">Online ausprobieren</DS.Button>
             </div>
           </div>
         </div>
