@@ -133,7 +133,7 @@ html[data-theme=dark] .grid4 .pm-card:hover,html[data-theme=dark] .grid2>.pm-car
 <span class="pm-toolbar-name">Pixel<span>möwe</span></span>
 <span class="pm-toolbar-sep"></span>
 <span class="pm-toolbar-tool"><b style="color:#fff;font-weight:700">Kombüse</b> · Café Möwe (Demo)</span>
-<span class="tb-right"><span class="tb-clock" id="clock"></span><button type="button" class="tb-btn" data-act="theme" id="themeBtn" aria-label="Dunkelmodus umschalten"></button></span>
+<span class="tb-right"><button type="button" class="tb-tut" id="tutBtn" aria-label="So funktioniert’s – Tutorial-Video"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>So funktioniert’s</span></button><span class="tb-clock" id="clock"></span><button type="button" class="tb-btn" data-act="theme" id="themeBtn" aria-label="Dunkelmodus umschalten"></button></span>
 </header>
 <div class="layout">
 <nav aria-label="Bereiche" id="nav"></nav>
@@ -676,6 +676,40 @@ html[data-theme=dark] .grid4 .pm-card:hover,html[data-theme=dark] .grid2>.pm-car
   });
   document.addEventListener('submit', function (e) { e.preventDefault(); onSubmit(e); });
   guard(render)(); tick(); setInterval(tick, 20000);
+})();
+</script>
+<style>
+.tb-tut{font:inherit;font-weight:700;font-size:14px;height:40px;padding:0 14px;border-radius:12px;border:0;background:#ff8a1f;color:#0b0d26;display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+.tb-tut:hover{background:#ffa04a}.tb-tut:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:640px){.tb-tut span{display:none}.tb-tut{padding:0 12px}}
+#tut{position:fixed;inset:0;z-index:200;background:rgba(6,7,22,.78);display:none;align-items:center;justify-content:center;padding:16px}
+#tut.on{display:flex}
+#tut .tb{width:min(1100px,100%);background:#0b0d26;border:1px solid #23275a;border-radius:20px;box-shadow:8px 8px 0 #ff8a1f;padding:14px;display:grid;gap:10px;color:#fff}
+#tut .th{display:flex;justify-content:space-between;align-items:center;padding:0 4px}
+#tut .th b{font-size:18px}
+#tut .tx{width:40px;height:40px;border-radius:12px;border:1px solid #23275a;background:transparent;color:#fff;font-size:18px;cursor:pointer}
+#tut video{width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;display:block}
+#tut .tf{padding:24px;border-radius:12px;background:#10133a;text-align:center}
+</style>
+<div id="tut" role="dialog" aria-modal="true" aria-label="Tutorial: So funktioniert die Kombüse"><div class="tb">
+  <div class="th"><b>So funktioniert’s</b><button type="button" class="tx" id="tutClose" aria-label="Tutorial schließen">✕</button></div>
+  <div id="tutBody"></div>
+</div></div>
+<script>
+(function(){
+  var box=document.getElementById('tut'),body=document.getElementById('tutBody'),btn=document.getElementById('tutBtn');
+  function open(){
+    body.innerHTML='<video controls autoplay playsinline preload="metadata" src="kombuese-tutorial.mp4"></video>';
+    var v=body.querySelector('video');
+    v.addEventListener('error',function(){body.innerHTML='<div class="tf"><p style="margin:0 0 8px;font-weight:700">Das Video lädt gerade nicht.</p><p style="margin:0;color:#aab0c4">Probier es auf pixelmoewe.de/kombuese noch einmal.</p></div>';});
+    try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});}catch(e){}
+    box.classList.add('on');document.body.style.overflow='hidden';setTimeout(function(){document.getElementById('tutClose').focus();},50);
+  }
+  function close(){var v=body.querySelector('video');if(v)v.pause();body.innerHTML='';box.classList.remove('on');document.body.style.overflow='';btn.focus();}
+  btn.addEventListener('click',open);
+  document.getElementById('tutClose').addEventListener('click',close);
+  box.addEventListener('click',function(e){if(e.target===box)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close();});
 })();
 </script>
 </body>
