@@ -84,6 +84,7 @@ body{padding-left:124px}
 <header>
   <div class="wrap hrow">
     <div class="brand"><span id="logo"></span><div><b>Jahresplaner</b><span>von Pixelmöwe</span></div></div>
+    <button id="tutBtn" data-a="tut" class="ghost" aria-label="So funktioniert’s – Tutorial-Video" style="display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:12px"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>So funktioniert’s</span></button>
     <button id="themeBtn" data-a="theme" class="ghost" style="display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:12px"></button>
   </div>
   <div id="banner" hidden><div class="wrap"><span id="bannerTxt">Du schaust dir einen Beispiel-Plan an (Stand 14. Juli). Änderungen werden nicht gespeichert.</span><button data-a="startOwn">Eigenen Plan starten</button></div></div>
@@ -151,6 +152,20 @@ main{padding:24px 0 64px}
 </style>
 <div id="sheet" role="dialog" aria-modal="true"><div class="panel" id="panel"></div></div>
 <div id="toast" role="status"></div>
+<style>
+#tut{position:fixed;inset:0;z-index:70;background:color-mix(in srgb,#1b1724 72%,transparent);display:none;align-items:center;justify-content:center;padding:16px}
+#tut.on{display:flex}
+#tut .tb{width:min(1100px,100%);background:var(--bg);border:2px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:14px;display:grid;gap:10px}
+#tut .th{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 4px}
+#tut video{width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;display:block}
+#tut .tf{padding:24px;border-radius:12px;background:var(--card);text-align:center}
+html[data-style=modern] #tut .tb{border:0;border-radius:24px;box-shadow:0 30px 80px -20px rgb(0 0 0/.5)}
+@media(max-width:600px){#tutBtn span,#themeBtn span{display:none}.hrow{flex-wrap:nowrap;gap:8px}#tutBtn,#themeBtn{padding:8px 12px}}
+</style>
+<div id="tut" role="dialog" aria-modal="true" aria-label="Tutorial: So funktioniert der Jahresplaner"><div class="tb">
+  <div class="th"><h3>So funktioniert’s</h3><button data-a="tutClose" class="x" aria-label="Tutorial schließen">✕</button></div>
+  <div id="tutBody"></div>
+</div></div>
 
 <style>
 .focus{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
@@ -640,6 +655,8 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
   case 'bClear':ask('Markierungen löschen?','Alle Häkchen auf der Bingo-Karte werden entfernt, die Felder bleiben.','Löschen',()=>{S.bingo.marked=S.bingo.marked.map((_,k)=>k===12);save()});break;
   case 'timer':if(timer){clearInterval(timer);timer=null}else{if(tleft<=0)tleft=300;timer=setInterval(()=>{tleft--;const t=$('#tm');if(t)t.textContent=`${Math.floor(tleft/60)}:${String(tleft%60).padStart(2,'0')}`;if(tleft<=0){clearInterval(timer);timer=null;toast('5 Minuten geschafft!');render()}},1000)}render();break;
   case 'treset':clearInterval(timer);timer=null;tleft=300;render();break;
+  case 'tut':openTut();break;
+  case 'tutClose':closeTut();break;
   case 'theme':setTheme(curTheme()==='dark'?'light':'dark',true);break;
   case 'style':S.style=el.dataset.k;save();render();break;
   case 'pal':S.pal=el.dataset.k;save();render();break;
@@ -656,6 +673,14 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
   case 'importTxt':importData($('#impTxt').value);break;
   }});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'){if(pending){pending=null;$('#sheet').classList.remove('on')}else closeSheet()}});
+const TUT_URL='https://pixelmoewe.de/jahresplaner/tutorial.mp4';
+function openTut(){const b=$('#tutBody');b.innerHTML=`<video controls autoplay playsinline preload="metadata" src="${TUT_URL}"></video>`;
+  const v=b.querySelector('video');v.addEventListener('error',()=>{b.innerHTML='<div class="tf"><p style="margin:0 0 8px;font-weight:700">Das Video lädt hier gerade nicht.</p><p class="mut" style="margin:0">Du findest das Tutorial online auf <a href="https://pixelmoewe.de/jahresplaner/" target="_blank" rel="noopener">pixelmoewe.de/jahresplaner</a> – Button „So funktioniert’s“.</p></div>'});
+  try{v.play().catch(()=>{})}catch(e){}
+  $('#tut').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('#tut [data-a=tutClose]').focus(),50)}
+function closeTut(){const v=$('#tut video');if(v)v.pause();$('#tutBody').innerHTML='';$('#tut').classList.remove('on');document.body.style.overflow='';$('#tutBtn').focus()}
+$('#tut').addEventListener('click',e=>{if(e.target.id==='tut')closeTut()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#tut').classList.contains('on')){closeTut();e.stopImmediatePropagation()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').classList.contains('on')){pending?($('#sheet').classList.remove('on'),pending=null):closeSheet()}});
 
 /* Enter in einzeiligen Neu-Feldern sendet ab */
