@@ -53,7 +53,8 @@ function Hero() {
 
 const GAMES = [
   ['Azeroth Survival', 'azeroth-survival.png', 'Überlebe Welle um Welle im Stil von Vampire Survivors. Wähle Allianz oder Horde – die Gegner passen sich deiner Fraktion an.', 'https://www.curseforge.com/wow/addons/azeroth-survival'],
-  ['Azeroth Romantik', 'azeroth-romantik.png', 'Gemütliches Plättchenlegen mit Wäldern, Bergen, Schnee und Wüste. Baue deine eigene kleine Welt – perfekt für Wartezeiten.', 'https://www.curseforge.com/wow/addons/azeroth-romantik']
+  ['Azeroth Romantik', 'azeroth-romantik.png', 'Gemütliches Plättchenlegen mit Wäldern, Bergen, Schnee und Wüste. Baue deine eigene kleine Welt – perfekt für Wartezeiten.', 'https://www.curseforge.com/wow/addons/azeroth-romantik'],
+  ['Azeroth Dungeons', 'azeroth-dungeons.png', 'Kartenspiel-Roguelike in den Todesminen. Wähle Krieger, Magier oder Schurke, bau dein Deck und kämpf dich bis zu Edwin VanCleef durch.', 'https://www.curseforge.com/wow/addons/azeroth-dungeons']
 ];
 
 function Games() {
