@@ -682,6 +682,10 @@ html[data-theme=dark] .grid4 .pm-card:hover,html[data-theme=dark] .grid2>.pm-car
 .tb-tut{font:inherit;font-weight:700;font-size:14px;height:40px;padding:0 14px;border-radius:12px;border:0;background:#ff8a1f;color:#0b0d26;display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
 .tb-tut:hover{background:#ffa04a}.tb-tut:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(max-width:640px){.tb-tut span{display:none}.tb-tut{padding:0 12px}}
+@keyframes tutRing{0%{box-shadow:0 0 0 0 rgba(255,138,31,.65)}70%{box-shadow:0 0 0 14px rgba(255,138,31,0)}100%{box-shadow:0 0 0 0 rgba(255,138,31,0)}}
+@keyframes tutHop{0%,62%,100%{transform:translateY(0)}70%{transform:translateY(-4px)}78%{transform:translateY(0)}84%{transform:translateY(-2px)}}
+.tb-tut.hey{animation:tutRing 1.6s ease-out infinite,tutHop 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.tb-tut.hey{animation:none}}
 #tut{position:fixed;inset:0;z-index:200;background:rgba(6,7,22,.78);display:none;align-items:center;justify-content:center;padding:16px}
 #tut.on{display:flex}
 #tut .tb{width:min(1100px,100%);background:#0b0d26;border:1px solid #23275a;border-radius:20px;box-shadow:8px 8px 0 #ff8a1f;padding:14px;display:grid;gap:10px;color:#fff}
@@ -707,6 +711,11 @@ html[data-theme=dark] .grid4 .pm-card:hover,html[data-theme=dark] .grid2>.pm-car
   }
   function close(){var v=body.querySelector('video');if(v)v.pause();body.innerHTML='';box.classList.remove('on');document.body.style.overflow='';btn.focus();}
   btn.addEventListener('click',open);
+  /* Beim ersten Besuch macht der Tutorial-Button kurz auf sich aufmerksam */
+  var K='kombuese-tut-seen',seen=false;try{seen=!!localStorage.getItem(K);}catch(e){}
+  if(!seen){try{localStorage.setItem(K,'1');}catch(e){}
+    var stop=function(){btn.classList.remove('hey');};
+    setTimeout(function(){btn.classList.add('hey');setTimeout(stop,12000);},1200);btn.addEventListener('click',stop,{once:true});}
   document.getElementById('tutClose').addEventListener('click',close);
   box.addEventListener('click',function(e){if(e.target===box)close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('on'))close();});
