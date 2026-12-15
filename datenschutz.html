@@ -9,11 +9,12 @@
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="site.css">
-<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="vendor/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="vendor/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="vendor/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="vendor/lucide.min.js"></script>
 <script src="ds_bundle.js"></script>
+<script defer src="https://api.pirsch.io/pa.js" id="pianjs" data-code="CaSEs1vrJghYUKG8PjYR8VygxG07cOJD"></script>
 </head><body>
 <div id="root"></div>
 <script type="text/babel" src="chrome.jsx"></script>
@@ -24,7 +25,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 <p>Pixelmöwe – Patrick Kunde<br/>c/o Online-Impressum 1336<br/>Europaring 90<br/>53757 Sankt Augustin</p>
 <p>E-Mail: <a href="mailto:hallo@pixelmoewe.de">hallo@pixelmoewe.de</a></p>
 <LH>2. Das Wichtigste in Kürze</LH>
-<ul><li>Keine Cookies</li><li>Kein Tracking</li><li>Keine Drittanbieter-Inhalte</li><li>Schrift und Bilder sind eingebettet</li><li>Einzige Ausnahme: Wenn Sie das Feedback-Formular zu Kombüse absenden, werden Ihre Angaben über den Formular-Dienst Formspark übermittelt und in der EU gespeichert (siehe Punkt 6).</li></ul>
+<ul><li>Keine Cookies</li><li>Nur eine anonyme Reichweitenmessung ohne Cookies mit Pirsch, Server in Deutschland (siehe Punkt 8)</li><li>Keine sonstigen Drittanbieter-Inhalte</li><li>Schrift und Bilder sind eingebettet</li><li>Wenn Sie das Feedback-Formular zu Kombüse absenden, werden Ihre Angaben über den Formular-Dienst Formspark übermittelt und in der EU gespeichert (siehe Punkt 6).</li></ul>
 <LH>3. Hosting</LH>
 <p>Diese Website wird bei GitHub Pages gehostet (GitHub, Inc., USA). Beim Aufruf der Seite verarbeitet GitHub Server-Logfiles. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Die Übermittlung in die USA stützt sich auf das EU-US Data Privacy Framework.</p>
 <LH>4. Kontakt per E-Mail</LH>
@@ -38,11 +39,20 @@ ReactDOM.createRoot(document.getElementById('root')).render(
 <p><strong>Rechtsgrundlage:</strong> Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO, die Sie durch das freiwillige Absenden des Formulars und – für die Kontaktaufnahme per E-Mail – durch das Setzen des Häkchens erteilen. Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen, z. B. per E-Mail an <a href="mailto:hallo@pixelmoewe.de">hallo@pixelmoewe.de</a>.</p>
 <p><strong>Auftragsverarbeitung und Speicherort:</strong> Mit Formspark besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. Die Formulardaten werden im Europäischen Wirtschaftsraum gespeichert (Amazon Web Services, Irland). Einzelne Dienstleister von Formspark, etwa für Fehlerberichte, sitzen in den USA; Übermittlungen dorthin sind durch das EU-US Data Privacy Framework bzw. EU-Standardvertragsklauseln abgesichert. Die aktuelle Liste finden Sie unter <a href="https://formspark.io/legal/subprocessors/" target="_blank" rel="noopener">formspark.io/legal/subprocessors</a>.</p>
 <p><strong>Speicherdauer:</strong> Feedback ohne E-Mail-Adresse lösche ich spätestens 12 Monate nach Eingang. Ihre E-Mail-Adresse speichere ich, bis Sie Ihre Einwilligung widerrufen oder die Testphase von Kombüse endet.</p>
-<LH>7. Links zu sozialen Netzwerken</LH>
+<LH>7. Jahresplaner</LH>
+<p>Der Jahresplaner läuft vollständig in Ihrem Browser – online unter pixelmoewe.de/jahresplaner und als heruntergeladene Datei. Alles, was Sie dort eintragen (z. B. Ziele, Schritte, Notizen), wird ausschließlich lokal auf Ihrem Gerät im Speicher Ihres Browsers (Local Storage) abgelegt und nicht an mich oder Dritte übertragen. Die Speicherung ist technisch erforderlich, damit der Planer Ihre Eingaben behält (§ 25 Abs. 2 Nr. 2 TDDDG). Sie können die Daten jederzeit durch Löschen der Browserdaten oder im Planer unter „Alles zurücksetzen“ entfernen.</p>
+<p>Die heruntergeladene Datei enthält keine Reichweitenmessung. Sie stellt nur dann eine Verbindung zu dieser Website her, wenn Sie auf „So funktioniert’s“ tippen, um das Tutorial-Video abzuspielen. Dabei verarbeitet GitHub Pages die üblichen Server-Logfiles (siehe Punkt 3).</p>
+<LH>8. Reichweitenmessung mit Pirsch</LH>
+<p>Um zu sehen, wie oft meine Seiten besucht, der Jahresplaner heruntergeladen und die Tutorials angesehen werden, nutze ich Pirsch Analytics der Emvi Software GmbH, Nickelstraße 1b, 33378 Rheda-Wiedenbrück. Pirsch setzt keine Cookies und speichert nichts auf Ihrem Gerät.</p>
+<p>Beim Aufruf einer Seite werden Ihre IP-Adresse und die Kennung Ihres Browsers (User-Agent) zusammen mit dem Datum und einem nur für diese Website gültigen Zufallswert zu einer nicht umkehrbaren Kennung verrechnet. Die IP-Adresse selbst wird nicht gespeichert. Ein Wiedererkennen ist so höchstens 24 Stunden lang und nicht über andere Websites hinweg möglich. Erfasst werden außerdem die aufgerufene Seite, die Seite, von der Sie kommen, Browser und Betriebssystem, Bildschirmgröße und ein ungefährer Standort (Land/Stadt) sowie Klicks auf „Kostenlos herunterladen“, „Online ausprobieren“, „So funktioniert’s“ und „Eigenen Plan starten“. Was Sie im Jahresplaner oder in der Kombüse-Demo eintragen, wird nicht erfasst.</p>
+<p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist eine datensparsame Auswertung, welche Angebote genutzt werden, um sie zu verbessern.</p>
+<p><strong>Auftragsverarbeitung und Speicherort:</strong> Mit Pirsch besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO. Die Daten werden auf Servern in Deutschland verarbeitet. Weitere Informationen: <a href="https://pirsch.io/privacy" target="_blank" rel="noopener">pirsch.io/privacy</a>.</p>
+<p><strong>Widerspruch:</strong> Sie können der Messung jederzeit widersprechen, z. B. indem Sie Skripte von api.pirsch.io mit einem Inhaltsblocker sperren. Die Seiten funktionieren dann ganz normal weiter.</p>
+<LH>9. Links zu sozialen Netzwerken</LH>
 <p>Die Verweise auf Instagram und TikTok sind einfache Links. Es werden keine Plugins eingebunden.</p>
-<LH>8. Ihre Rechte</LH>
+<LH>10. Ihre Rechte</LH>
 <p>Sie haben die Rechte nach Art. 15–18, 20 und 21 DSGVO: Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Eine erteilte Einwilligung können Sie nach Art. 7 Abs. 3 DSGVO jederzeit widerrufen.</p>
-<LH>9. Beschwerderecht</LH>
+<LH>11. Beschwerderecht</LH>
 <p>Zuständige Aufsichtsbehörde ist der Hamburgische Beauftragte für Datenschutz und Informationsfreiheit.</p>
 <p className="note">Stand: Dezember 2026</p>
 </LegalPage>);
