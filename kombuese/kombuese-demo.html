@@ -126,6 +126,7 @@ html[data-theme=dark] .grid4 .pm-card:hover,html[data-theme=dark] .grid2>.pm-car
   .hero{padding:22px}.hero h1{font-size:26px;line-height:32px}.hero img{width:60px;height:60px}
 }
 </style>
+<script defer src="https://api.pirsch.io/pa.js" id="pianjs" data-code="CaSEs1vrJghYUKG8PjYR8VygxG07cOJD"></script>
 </head>
 <body>
 <header class="pm-toolbar">
@@ -703,6 +704,7 @@ html[data-theme=dark] .grid4 .pm-card:hover,html[data-theme=dark] .grid2>.pm-car
 (function(){
   var box=document.getElementById('tut'),body=document.getElementById('tutBody'),btn=document.getElementById('tutBtn');
   function open(){
+    try{window.pirsch&&window.pirsch('Kombüse Tutorial');}catch(e){}
     body.innerHTML='<video controls autoplay playsinline preload="metadata" src="kombuese-tutorial.mp4"></video>';
     var v=body.querySelector('video');
     v.addEventListener('error',function(){body.innerHTML='<div class="tf"><p style="margin:0 0 8px;font-weight:700">Das Video lädt gerade nicht.</p><p style="margin:0;color:#aab0c4">Probier es auf pixelmoewe.de/kombuese noch einmal.</p></div>';});

@@ -94,8 +94,10 @@ const TOOLS = [
 
 const PLAN_FILE = 'jahresplaner/pixelmoewe-jahresplaner-2027.html';
 // Lädt die Planer-Datei herunter, statt sie zu öffnen (DS.Button kennt kein download-Attribut)
+// Zählt Ereignisse in Pirsch (cookiefrei), tut nichts, wenn Pirsch blockiert ist
+const track = (name) => { try { window.pirsch && window.pirsch(name); } catch (err) {} };
 const downloadPlan = (e) => {
-  e.preventDefault();
+  e.preventDefault(); track('Jahresplaner Download');
   const a = document.createElement('a');
   a.href = PLAN_FILE; a.download = 'Pixelmoewe-Jahresplaner-2027.html';
   document.body.appendChild(a); a.click(); a.remove();
@@ -145,7 +147,7 @@ function Tools() {
             <p>Ziele, Lebensbereiche und kleine 5-Minuten-Schritte – jeden Tag ein Pixel. Mit Ziele-Bingo, Statistik, Merkliste, Pixel- oder Modern-Design und Tag/Nacht. Läuft einfach im Browser, ohne Konto. Deine Daten bleiben bei dir.</p>
             <div className="komb-btns">
               <DS.Button variant="accent" href={PLAN_FILE} onClick={downloadPlan} iconLeft={<Icon n="download" s={18} />}>Kostenlos herunterladen</DS.Button>
-              <DS.Button variant="secondary" href="jahresplaner/">Online ausprobieren</DS.Button>
+              <DS.Button variant="secondary" href="jahresplaner/" onClick={(e) => { e.preventDefault(); track('Jahresplaner Online'); setTimeout(() => { location.href = 'jahresplaner/'; }, 200); }}>Online ausprobieren</DS.Button>
             </div>
           </div>
         </div>
