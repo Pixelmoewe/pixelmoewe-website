@@ -437,7 +437,7 @@ input[type=range]{width:100%;accent-color:var(--str)}
 .tbox .row{justify-content:space-between;margin-bottom:10px}
 
 /* Toast */
-#toast{position:fixed;left:50%;bottom:24px;z-index:80;transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:all .35s var(--ease);display:flex;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-radius:999px;font-weight:700;font-size:14.5px;max-width:calc(100vw - 24px)}
+#toast{position:fixed;left:50%;bottom:24px;width:max-content;z-index:80;transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:all .35s var(--ease);display:flex;align-items:center;gap:12px;padding:10px 12px 10px 18px;border-radius:999px;font-weight:700;font-size:14.5px;max-width:calc(100vw - 24px)}
 #toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 @media (max-width:900px){#toast{bottom:calc(96px + env(safe-area-inset-bottom))}}
 #toast .btn{min-height:32px}
