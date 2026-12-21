@@ -20,7 +20,7 @@ function Gull() {
     <button className="gull" onClick={tap} aria-label="Möwe antippen">
       <div className="gull-pop"><div className="gull-bob">
         <div className={'gull-hop' + (hop ? ' go' : '')} onAnimationEnd={() => setHop(false)}>
-          <img src={IMG + 'mascot-cut.png'} alt="Pixelmöwe" />
+          <img src={IMG + 'mascot-cut.webp'} alt="Pixelmöwe" />
         </div>
       </div></div>
       <span className={'bubble' + (show ? ' show' : '')} aria-live="polite">{SAYS[Math.max(say, 0)]}</span>
@@ -41,25 +41,25 @@ function Hero() {
           <p className="slogan">Saves time. Steals fries.</p>
           <p className="hero-text">Kleine Tools und Minigames aus Hamburg – gebaut nach Feierabend, gemacht für deinen.</p>
           <div className="hero-cta">
-            <DS.Button variant="accent" size="large" href="#games">Zu den Games</DS.Button>
-            <DS.Button variant="secondary-white" size="large" href="#tools">Tools für deine Bude</DS.Button>
+            <DS.Button variant="accent" size="large" href="#tools">Tools für deine Bude</DS.Button>
+            <DS.Button variant="secondary-white" size="large" href="#games">Zu den Games</DS.Button>
           </div>
         </div>
-        <div className="hero-harbor"><img className="pix" src={IMG + 'harbor-banner.png'} alt="Hamburger Hafen bei Nacht in Pixel-Art" /></div>
+        <div className="hero-harbor"><img className="pix" src={IMG + 'harbor-banner.webp'} alt="Hamburger Hafen bei Nacht in Pixel-Art" /></div>
       </div>
     </section>
   );
 }
 
 const GAMES = [
-  ['Azeroth Survival', 'azeroth-survival.png', 'Überlebe Welle um Welle im Stil von Vampire Survivors. Wähle Allianz oder Horde – die Gegner passen sich deiner Fraktion an.', 'https://www.curseforge.com/wow/addons/azeroth-survival'],
-  ['Azeroth Romantik', 'azeroth-romantik.png', 'Gemütliches Plättchenlegen mit Wäldern, Bergen, Schnee und Wüste. Baue deine eigene kleine Welt – perfekt für Wartezeiten.', 'https://www.curseforge.com/wow/addons/azeroth-romantik'],
-  ['Azeroth Dungeons', 'azeroth-dungeons.png', 'Kartenspiel-Roguelike in den Todesminen. Wähle Krieger, Magier oder Schurke, bau dein Deck und kämpf dich bis zu Edwin VanCleef durch.', 'https://www.curseforge.com/wow/addons/azeroth-dungeons']
+  ['Azeroth Survival', 'azeroth-survival.webp', 'Überlebe Welle um Welle im Stil von Vampire Survivors. Wähle Allianz oder Horde – die Gegner passen sich deiner Fraktion an.', 'https://www.curseforge.com/wow/addons/azeroth-survival'],
+  ['Azeroth Romantik', 'azeroth-romantik.webp', 'Gemütliches Plättchenlegen mit Wäldern, Bergen, Schnee und Wüste. Baue deine eigene kleine Welt – perfekt für Wartezeiten.', 'https://www.curseforge.com/wow/addons/azeroth-romantik'],
+  ['Azeroth Dungeons', 'azeroth-dungeons.webp', 'Kartenspiel-Roguelike in den Todesminen. Wähle Krieger, Magier oder Schurke, bau dein Deck und kämpf dich bis zu Edwin VanCleef durch.', 'https://www.curseforge.com/wow/addons/azeroth-dungeons']
 ];
 
 function Games() {
   return (
-    <section id="games" className="sec" data-screen-label="Games">
+    <section id="games" className="sec warm" data-screen-label="Games">
       <div className="wrap">
         <div className="head rv">
           <Label>Games</Label>
@@ -71,7 +71,7 @@ function Games() {
           {GAMES.map(([t, img, d, url], k) => (
             <div key={t} className="rv game" style={{ '--d': k * 120 + 'ms' }}>
               <DS.Card hover padding="none" style={{ height: '100%' }}>
-                <div className="game-img"><img className="pix" src={IMG + img} alt={t} /></div>
+                <div className="game-img"><img loading="lazy" className="pix" src={IMG + img} alt={t} /></div>
                 <div className="game-body">
                   <h3 className="card-h"><span className="sq"></span>{t}</h3>
                   <p style={{ marginBottom: 24 }}>{d}</p>
@@ -87,9 +87,9 @@ function Games() {
 }
 
 const TOOLS = [
-  ['calendar-days', 'Dienstpläne', 'Schichten planen, Wünsche eintragen, Plan teilen – übersichtlich für dich und dein Team.'],
-  ['contact', 'Kundenkarteien', 'Kontakte, Termine und Notizen zu deinen Stammkunden an einem Ort.'],
-  ['package', 'Tracker & mehr', 'Lager, Bestellungen, Aufgaben – angepasst an die Abläufe in deiner Bude.']
+  ['calendar-days', 'Dienstpläne', 'Schichten planen, Ausfälle eintragen, offene Schichten sofort sehen.', 'kombuese/#schichtplan', 'In Kombüse ansehen'],
+  ['contact', 'Kundenkarteien', 'Stammkunden anlegen, Stempel sammeln und Besuche im Blick behalten.', 'kombuese/#treuekarte', 'In Kombüse ansehen'],
+  ['package', 'Tracker & mehr', 'Lager, Bestellungen, Aufgaben – angepasst an die Abläufe in deiner Bude.', '#anfrage', 'Eigenes Tool anfragen']
 ];
 
 const PLAN_FILE = 'jahresplaner/pixelmoewe-jahresplaner-2027.html';
@@ -105,7 +105,7 @@ const downloadPlan = (e) => {
 
 function Tools() {
   return (
-    <section id="tools" className="sec warm" data-screen-label="Tools">
+    <section id="tools" className="sec" data-screen-label="Tools">
       <div className="wrap">
         <div className="split" style={{ marginBottom: 'clamp(var(--space-48),6vw,var(--space-80))' }}>
           <div className="rv">
@@ -114,15 +114,16 @@ function Tools() {
             <p style={{ color: 'var(--text-heading)', fontWeight: 700 }}>Für Cafés, Kioske, Studios & alle, die ihr Ding machen.</p>
             <p style={{ margin: 0 }}>Schluss mit Zettelchaos und unübersichtlichen Tabellen. Ich baue einfache Tools, die im Browser laufen – ohne Abo und ohne Schnickschnack.</p>
           </div>
-          <div className="kiosk rv zoom" style={{ '--d': '120ms' }}><img className="pix" src={IMG + 'tools-kiosk.png'} alt="Die Möwe an ihrer Bude" /></div>
+          <div className="kiosk rv zoom" style={{ '--d': '120ms' }}><img loading="lazy" className="pix" src={IMG + 'tools-kiosk.webp'} alt="Die Möwe an ihrer Bude" /></div>
         </div>
         <div className="grid3">
-          {TOOLS.map(([ic, t, d], k) => (
-            <div key={t} className="rv" style={{ '--d': k * 100 + 'ms' }}>
-              <DS.Card hover padding="md" style={{ height: '100%' }}>
+          {TOOLS.map(([ic, t, d, url, cta], k) => (
+            <div key={t} className="rv tool" style={{ '--d': k * 100 + 'ms' }}>
+              <DS.Card hover href={url} padding="md" style={{ height: '100%' }}>
                 <DS.IconCircle tone="orange" size={64} shape="square"><Icon n={ic} s={28} /></DS.IconCircle>
                 <h3 className="card-h" style={{ marginTop: 28 }}><span className="sq"></span>{t}</h3>
-                <p style={{ margin: 0 }}>{d}</p>
+                <p style={{ margin: '0 0 24px' }}>{d}</p>
+                <span className="tool-go">{cta}<span aria-hidden="true">→</span></span>
               </DS.Card>
             </div>
           ))}
@@ -151,13 +152,13 @@ function Tools() {
             </div>
           </div>
         </div>
-        <div className="ask rv">
+        <div id="anfrage" className="ask rv">
           <div className="ask-in">
             <div className="ask-txt">
               <p>Du hast ein Problem, das ein kleines Tool lösen könnte? Schreib mir – das erste Gespräch ist kostenlos.</p>
               <DS.Button variant="accent" href="mailto:hallo@pixelmoewe.de?subject=Anfrage Tool" iconRight={<Icon n="send" s={18} />}>Anfrage senden</DS.Button>
             </div>
-            <div className="ask-img"><img className="pix" src={IMG + 'custom-request.png'} alt="Die Möwe setzt ein Puzzleteil in ein Tool ein" /></div>
+            <div className="ask-img"><img loading="lazy" className="pix" src={IMG + 'custom-request.webp'} alt="Die Möwe setzt ein Puzzleteil in ein Tool ein" /></div>
           </div>
         </div>
       </div>
@@ -170,8 +171,8 @@ function About() {
     <section id="ueber" className="sec" data-screen-label="Über">
       <div className="wrap split">
         <div className="about-img rv zoom">
-          <div className="frame"><img className="pix" src={IMG + 'about-studio.png'} alt="Die Möwe abends am Rechner" /></div>
-          <div className="logo-round"><img src={IMG + 'mascot-cut.png'} alt="Pixelmöwe Logo" /></div>
+          <div className="frame"><img loading="lazy" className="pix" src={IMG + 'about-studio.webp'} alt="Die Möwe abends am Rechner" /></div>
+          <div className="logo-round"><img src={IMG + 'mascot-cut.webp'} alt="Pixelmöwe Logo" /></div>
         </div>
         <div className="rv" style={{ '--d': '120ms' }}>
           <Label>Über Pixelmöwe</Label>
@@ -189,7 +190,7 @@ function Contact() {
     <section id="kontakt" className="sec warm" data-screen-label="Kontakt">
       <div className="wrap">
         <div className="contact rv zoom">
-          <div className="contact-img"><img className="pix" src={IMG + 'contact-banner.png'} alt="Die Möwe bringt Post über die Speicherstadt" /></div>
+          <div className="contact-img"><img loading="lazy" className="pix" src={IMG + 'contact-banner.webp'} alt="Die Möwe bringt Post über die Speicherstadt" /></div>
           <div className="contact-txt">
             <DS.Badge kind="primary" tone="orange" size="small" style={{ textTransform: 'uppercase', letterSpacing: '.08em' }}>Kontakt</DS.Badge>
             <h2>Sag Moin!</h2>
@@ -211,9 +212,9 @@ function Home() {
   return (
     <div id="top">
       <Navbar scrolled={scrolled} active={active} />
-      <main><Hero /><Games /><Tools /><About /><Contact /></main>
+      <main><Hero /><Tools /><Games /><About /><Contact /></main>
       <Footer />
     </div>
   );
 }
-ReactDOM.createRoot(document.getElementById('root')).render(<Home />);
+mount(<Home />);

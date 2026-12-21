@@ -1,15 +1,14 @@
 const DS = window.PixelmWeDesignSystem_3213c3;
 const IMG = '';
-const NAV = [['games', 'Games'], ['tools', 'Tools'], ['ueber', 'Über'], ['kontakt', 'Kontakt']];
+const NAV = [['tools', 'Tools'], ['games', 'Games'], ['ueber', 'Über'], ['kontakt', 'Kontakt']];
 
+// Symbole: ICONS kommt aus build/build.mjs (dort neue Namen eintragen)
 function Icon({ n, s = 20 }) {
-  const r = React.useRef();
-  React.useEffect(() => {
-    r.current.innerHTML = '<i data-lucide="' + n + '" style="width:' + s + 'px;height:' + s + 'px"></i>';
-    window.lucide && lucide.createIcons();
-  }, [n, s]);
-  return <span ref={r} style={{ display: 'inline-flex', width: s, height: s }}></span>;
+  return <span style={{ display: 'inline-flex', width: s, height: s }}><svg xmlns="http://www.w3.org/2000/svg" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ICONS[n] }} /></span>;
 }
+
+// Die Seite steckt schon fertig im HTML, hier wird sie nur bedienbar gemacht
+const mount = window.__render || (el => ReactDOM.hydrateRoot(document.getElementById('root'), el));
 
 function Label({ children, tone = 'orange' }) {
   return <DS.Badge kind="secondary" tone={tone} size="small" style={{ textTransform: 'uppercase', letterSpacing: '.08em' }}>{children}</DS.Badge>;
@@ -59,23 +58,37 @@ function useSite() {
 }
 
 function ThemeToggle() {
-  const [dark, setDark] = React.useState(document.documentElement.dataset.theme === 'dark');
+  const [dark, setDark] = React.useState(false);
+  React.useEffect(() => setDark(document.documentElement.dataset.theme === 'dark'), []);
   const flip = () => { const d = !dark; setDark(d); document.documentElement.dataset.theme = d ? 'dark' : 'light'; try { localStorage.setItem('pm-theme', d ? 'dark' : 'light'); } catch (e) {} };
   return <button className="theme" onClick={flip} aria-label={dark ? 'Zum hellen Modus wechseln' : 'Zum dunklen Modus wechseln'} title={dark ? 'Heller Modus' : 'Dunkler Modus'}><Icon n={dark ? 'sun' : 'moon'} s={20} /></button>;
 }
 
 function Navbar({ home = true, scrolled, active }) {
   const base = home ? '' : 'index.html';
+  const [open, setOpen] = React.useState(false);
+  const head = React.useRef();
+  const burger = React.useRef();
+  React.useEffect(() => {
+    if (!open) return;
+    const key = e => { if (e.key === 'Escape') { setOpen(false); burger.current.focus(); } };
+    const out = e => { if (!head.current.contains(e.target)) setOpen(false); };
+    const wide = matchMedia('(min-width:761px)');
+    const grow = () => setOpen(false);
+    addEventListener('keydown', key); addEventListener('pointerdown', out); wide.addEventListener('change', grow);
+    return () => { removeEventListener('keydown', key); removeEventListener('pointerdown', out); wide.removeEventListener('change', grow); };
+  }, [open]);
   return (
-    <header className={'nav' + (scrolled ? ' scrolled' : '')}>
+    <header ref={head} className={'nav' + (scrolled ? ' scrolled' : '')}>
       <div className="wrap nav-in">
         <a className="brand" href={home ? '#top' : 'index.html'} aria-label="Pixelmöwe, nach oben">
-          <span className="brand-ic"><img src={IMG + 'mascot-cut.png'} alt="" /></span>
+          <span className="brand-ic"><img src={IMG + 'mascot-cut.webp'} alt="" /></span>
           <span>Pixel<b>möwe</b></span>
         </a>
-        <div className="nav-right"><nav className="nav-links">
-          {NAV.map(([id, l]) => <a key={id} href={base + '#' + id} className={active === id ? 'on' : ''}>{l}</a>)}
-        </nav><ThemeToggle /></div>
+        <div className="nav-right"><nav id="menu" className={'nav-links' + (open ? ' open' : '')} aria-label="Hauptmenü">
+          {NAV.map(([id, l]) => <a key={id} href={base + '#' + id} className={active === id ? 'on' : ''} onClick={() => setOpen(false)}>{l}</a>)}
+        </nav><ThemeToggle />
+        <button ref={burger} type="button" className="theme burger" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="menu" aria-label={open ? 'Menü schließen' : 'Menü öffnen'}><Icon n={open ? 'x' : 'menu'} s={22} /></button></div>
       </div>
     </header>
   );

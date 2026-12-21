@@ -37,7 +37,16 @@ h2{font-size:clamp(30px,4vw,38px)}
 .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--moewe-orange);transform:scaleX(0);transform-origin:left;transition:transform var(--dur-base) var(--ease-out)}
 .nav-links a:hover,.nav-links a.on{color:var(--text-heading)}
 .nav-links a:hover::after,.nav-links a.on::after{transform:scaleX(1)}
-@media(max-width:760px){.nav-links{display:none}.nav-in{height:72px}}
+button.burger{display:none}
+@media(max-width:760px){
+.nav-in{height:72px}.nav-right{gap:12px}button.burger{display:flex}html{scroll-padding-top:72px}
+.nav-links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;padding:8px 24px 16px;background:var(--surface-page);border-bottom:1px solid var(--neutral-300);box-shadow:var(--shadow-03)}
+.nav-links.open{display:flex}
+.nav-links a{padding:18px 0;font-size:20px;color:var(--text-heading);border-bottom:1px solid var(--neutral-300)}
+.nav-links a:last-child{border-bottom:0}
+.nav-links a::after{display:none}
+.nav-links a.on{color:var(--moewe-ember)}
+}
 
 /* hero */
 .hero{padding:0 16px}
@@ -96,6 +105,13 @@ html[data-theme=dark] .head-more a{color:var(--moewe-orange)}
 .game:hover .game-img img{transform:scale(1.06)}
 .game-body{padding:clamp(24px,3vw,40px)}
 .card-h{display:flex;align-items:center;margin:0 0 12px}
+.tool>a:focus-visible{outline:3px solid var(--moewe-orange);outline-offset:4px}
+.tool>a>span:first-child{align-self:flex-start}
+.tool-go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:600;line-height:1.111em;color:var(--text-heading);transition:color var(--dur-base) var(--ease-out)}
+.tool-go>span{transition:transform var(--dur-base) var(--ease-out)}
+.tool:hover .tool-go{color:var(--moewe-ember)}
+html[data-theme=dark] .tool:hover .tool-go{color:var(--moewe-orange)}
+.tool:hover .tool-go>span{transform:translateX(4px)}
 .kiosk{aspect-ratio:1168/880;background:#fff;border:1px solid var(--neutral-300);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-03)}
 .ask{margin-top:28px;background:var(--night);border-radius:var(--radius-xl);padding:10px}
 .ask-in{border:2px dashed var(--moewe-ember);border-radius:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:center;gap:24px;overflow:hidden}

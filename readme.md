@@ -69,3 +69,6 @@ Startux style-guide families covered: buttons, square buttons, links, badges, in
 ## Assets
 `assets/images/`: `mascot.png`, `harbor-banner.png` (hero), `about-studio.png`, `tools-kiosk.png` (light background), `custom-request.png`, `game-island.png`, `game-arcade.png`, `contact-banner.png` (left-weighted with empty right side for text). `assets/video/`: `harbor-loop.mp4`, `harbor-loop-alt.mp4`.
 **No logo was supplied.** The wordmark is "Pixelmöwe" set in Onest Bold with −0.02em tracking, optionally next to the mascot sprite.
+
+## Website ändern
+`index.html`, `impressum.html`, `datenschutz.html` und der Ordner `js/` werden erzeugt und nicht von Hand bearbeitet. Quellen sind `home.jsx`, `chrome.jsx`, `impressum.jsx`, `datenschutz.jsx` und `ds_bundle.js`. Nach einer Änderung an einer Quelle: `cd build && npm install && npm run build`, danach Quelle und erzeugte Dateien hochladen. CSS-Dateien und `kombuese/index.html` wirken direkt, ohne Build.
