@@ -71,4 +71,4 @@ Startux style-guide families covered: buttons, square buttons, links, badges, in
 **No logo was supplied.** The wordmark is "Pixelmöwe" set in Onest Bold with −0.02em tracking, optionally next to the mascot sprite.
 
 ## Website ändern
-`index.html`, `impressum.html`, `datenschutz.html` und der Ordner `js/` werden erzeugt und nicht von Hand bearbeitet. Quellen sind `home.jsx`, `chrome.jsx`, `impressum.jsx`, `datenschutz.jsx` und `ds_bundle.js`. Nach einer Änderung an einer Quelle: `cd build && npm install && npm run build`, danach Quelle und erzeugte Dateien hochladen. CSS-Dateien und `kombuese/index.html` wirken direkt, ohne Build.
+`index.html`, `impressum.html`, `datenschutz.html`, `lib.js`, `index.js`, `impressum.js` und `datenschutz.js` werden erzeugt und nicht von Hand bearbeitet. Quellen sind `home.jsx`, `chrome.jsx`, `impressum.jsx`, `datenschutz.jsx` und `ds_bundle.js`. Nach einer Änderung an einer Quelle: `npm install && npm run build`, danach Quelle und erzeugte Dateien hochladen. CSS-Dateien und `kombuese/index.html` wirken direkt, ohne Build.

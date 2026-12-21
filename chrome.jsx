@@ -2,7 +2,7 @@ const DS = window.PixelmWeDesignSystem_3213c3;
 const IMG = '';
 const NAV = [['tools', 'Tools'], ['games', 'Games'], ['ueber', 'Über'], ['kontakt', 'Kontakt']];
 
-// Symbole: ICONS kommt aus build/build.mjs (dort neue Namen eintragen)
+// Symbole: ICONS kommt aus build.mjs (dort neue Namen eintragen)
 function Icon({ n, s = 20 }) {
   return <span style={{ display: 'inline-flex', width: s, height: s }}><svg xmlns="http://www.w3.org/2000/svg" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ICONS[n] }} /></span>;
 }
