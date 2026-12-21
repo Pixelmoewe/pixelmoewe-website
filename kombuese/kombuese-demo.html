@@ -104,6 +104,7 @@ footer{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;co
 #toast button{color:#ffb066;background:none;border:0;font-weight:700;min-height:40px;padding:0 10px;cursor:pointer;border-radius:10px;white-space:nowrap}#toast button:hover{background:#23275a}
 .enter>*{animation:en .3s ease both}@keyframes en{from{opacity:0;transform:translateY(8px)}}
 .mo{display:none}
+.cb{display:flex;flex-wrap:wrap;gap:8px}.cb .in{flex:1 1 100%}.cb .btn{flex:1 1 0}.cw{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;background:var(--bad-bg);color:var(--bad);border-radius:12px;padding:4px 4px 4px 14px}
 #camOverlay{position:fixed;inset:0;z-index:50;background:rgba(1,2,21,.95);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;overflow:auto}
 #camOverlay .wr{justify-content:center}#camOverlay p{text-align:center;max-width:420px;min-height:48px;display:flex;align-items:center}#camOverlay .sec{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
 .cf{position:relative;width:min(100%,560px);aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#000;flex:none}.cf video{width:100%;height:100%;object-fit:cover;display:block}
@@ -162,7 +163,7 @@ main{padding:22px 14px 110px}h1{font-size:28px}#view{gap:18px}
 <button type="button" class="icb" id="themeBtn" data-a="theme"></button></div>
 </header>
 <div class="lay"><nav id="nav" aria-label="Bereiche"></nav>
-<main><div id="view"></div><footer><span>Kombüse v1.3 · Demo</span><a href="./" data-web="https://pixelmoewe.de/kombuese/">Mehr über Kombüse</a></footer></main></div>
+<main><div id="view"></div><footer><span>Kombüse v1.4 · Demo</span><a href="./" data-web="https://pixelmoewe.de/kombuese/">Mehr über Kombüse</a></footer></main></div>
 <div id="ov" hidden></div>
 <div id="toast" role="status" hidden></div>
 <!-- Barcode-Erkennung, eingebettet, damit nichts nachgeladen wird: zxing-wasm 3.1.9 (https://github.com/Sec-ant/zxing-wasm) auf Basis von zxing-cpp (https://github.com/zxing-cpp/zxing-cpp, Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0)
@@ -317,6 +318,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   const IC = {
     home: '<path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', plan: '<rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M7.5 13.5h3M13.5 13.5h3M7.5 17h3"/>',
     lager: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>', kunden: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.8.8 3 2.6 3.5 5.2"/>',
+    scan: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 9v6M12 9v6M16 9v6"/>',
     mods: '<rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/><path d="M17.25 3v7.5M13.5 6.75H21"/>',
     termine: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>', fristen: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>', left: '<path d="m15 5-7 7 7 7"/>', right: '<path d="m9 5 7 7-7 7"/>', plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>'
@@ -450,7 +452,12 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     },
     staff(d) { const s = staffBy(d.id); return s && '<h2 id="dt">Person bearbeiten</h2>' + field('e1', 'Name', 'maxlength="40" required', s.name) + field('e2', 'Rolle', 'maxlength="40"', s.role) + ends('Aus dem Team nehmen'); },
     cust(d) { const c = S.customers.find(x => x.id === d.id); return c && '<h2 id="dt">Kund:in bearbeiten</h2>' + field('e1', 'Name', 'maxlength="40" required', c.name) + '<div class="two">' + field('e2', 'Stempel (0–10)', 'type="number" min="0" max="10" inputmode="numeric"', c.stamps) + field('e3', 'Besuche insgesamt', 'type="number" min="0" inputmode="numeric"', c.visits) + '</div>' + ends('Löschen'); },
-    product(d) { const p = d.id ? byId(d.id) : { name: '', barcode: '', stock: 0, min: 0 }; return p && '<h2 id="dt">Artikel ' + (d.id ? 'bearbeiten' : 'anlegen') + '</h2>' + field('e1', 'Name', 'maxlength="60" required placeholder="z. B. Kakaopulver (kg)"', p.name) + field('e2', 'Barcode', 'inputmode="numeric" maxlength="60" placeholder="optional"', p.barcode) + '<div class="two">' + field('e3', 'Bestand', 'type="number" min="0" inputmode="numeric"', p.stock) + field('e4', 'Mindestbestand', 'type="number" min="0" inputmode="numeric"', p.min) + '</div>' + ends(d.id && 'Löschen'); },
+    product(d) {
+      const p = d.id ? byId(d.id) : { name: '', barcode: '', stock: 0, min: 0 }; if (!p) return '';
+      const name = field('e1', 'Name', 'maxlength="60" required placeholder="z. B. Kakaopulver (kg)"', p.name);
+      const code = '<div class="fl"><label for="e2">Barcode</label><div class="cb"><input class="in" id="e2" autocomplete="off" inputmode="numeric" maxlength="60" placeholder="Scannen, eintippen oder leer lassen" value="' + esc(p.barcode) + '">' + (canLiveCam() ? '<button type="button" class="btn ' + (d.id ? 'sec' : 'pri') + ' s" data-a="camfield" id="scanb">' + icon('scan') + 'Scannen</button>' : '') + '<label class="btn sec s">Foto<input type="file" accept="image/*" capture="environment" class="sr" id="photo2"></label></div><div id="e2m" class="sm" role="status"></div></div>';
+      return '<h2 id="dt">Artikel ' + (d.id ? 'bearbeiten' : 'anlegen') + '</h2>' + (d.id ? name + code : code + name) + '<div class="two">' + field('e3', 'Bestand', 'type="number" min="0" inputmode="numeric"', p.stock) + field('e4', 'Mindestbestand', 'type="number" min="0" inputmode="numeric"', p.min) + '</div>' + ends(d.id && 'Löschen');
+    },
     order(d) { const o = S.orders.find(x => x.id === d.id); return o && '<h2 id="dt">' + esc(byId(o.pid).name) + '</h2>' + field('e1', 'Bestellmenge', 'type="number" min="1" inputmode="numeric" required', o.qty) + ends('Von der Liste nehmen'); },
     appt(d) { const a = S.appts.find(x => x.id === d.id); return a && '<h2 id="dt">Termin bearbeiten</h2>' + field('e1', 'Was steht an?', 'maxlength="80" required', a.what) + '<div class="two">' + field('e2', 'Tag', 'type="date" required', a.date) + field('e3', 'Uhrzeit', 'type="time" required', a.t) + '</div>' + ends('Löschen'); },
     dead(d) { const x = S.deadlines.find(y => y.id === d.id); return x && '<h2 id="dt">Frist bearbeiten</h2>' + field('e1', 'Was muss erledigt werden?', 'maxlength="80" required', x.what) + field('e2', 'Bis wann?', 'type="date" required', x.due) + ends('Löschen'); }
@@ -463,7 +470,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     const o = $('ov'), h = U.dlg && DLG[U.dlg.type](U.dlg);
     if (!h) { U.dlg = null; o.hidden = true; o.innerHTML = ''; document.body.style.overflow = ''; return; }
     o.innerHTML = '<form class="dl" role="dialog" aria-modal="true" aria-labelledby="dt" data-form="dlg">' + h + '</form>'; o.hidden = false; document.body.style.overflow = 'hidden'; dur();
-    const f = o.querySelector('select,input'); if (f) f.focus();
+    const f = (U.dlg.type === 'product' && !U.dlg.id && matchMedia('(pointer:coarse)').matches && $('scanb')) || o.querySelector('select,input'); if (f) f.focus();
   }
   function closeDlg() { U.dlg = null; drawDlg(); refocus(back); }
   function dur() { const a = $('shs'), b = $('she'), o = $('shd'); if (!o) return; const h = (mins(b.value) - mins(a.value)) / 60; o.textContent = h > 0 ? num(h) + ' Stunden · ' + typ({ s: a.value }) + 'schicht' : 'Das Ende muss nach dem Beginn liegen.'; o.style.color = h > 0 ? '' : 'var(--bad)'; }
@@ -512,11 +519,18 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   function readScan() { if ($('scanqty')) U.scanQty = int($('scanqty').value, 1); if ($('scannote')) U.scanNote = $('scannote').value; if ($('codes')) U.codes = $('codes').open; }
   // UPC-Codes aus den USA kommen je nach Gerät mit oder ohne führende 0 an
   const same = (a, b) => { const n = c => /^0\d{12}$/.test(c) ? c.slice(1) : c; return n(String(a)) === n(String(b)); };
+  const owner = (code, except) => S.products.find(x => x.id !== except && (x.barcode && same(x.barcode, code) || (x.altCodes || []).some(y => same(y, code))));
+  // Prüft den Barcode im Artikel-Fenster sofort, nicht erst beim Speichern
+  function codeInfo(ok) {
+    const m = $('e2m'); if (!m) return true; const code = val('e2'), dup = code && owner(code, U.dlg && U.dlg.id);
+    m.className = 'sm' + (dup ? ' cw' : ''); m.innerHTML = dup ? '<span>Gehört schon zu <b>' + esc(dup.name) + '</b>.</span><button type="button" class="btn gho s" data-dlg="product" data-id="' + esc(dup.id) + '">Artikel öffnen</button>' : ok ? '<span style="color:var(--ok)">' + ok + '</span>' : ''; return !dup;
+  }
+  function fillCode(code) { const e = $('e2'); if (!e) return; e.value = code; if (codeInfo('Barcode erkannt ✓')) (val('e1') ? $('e3') : $('e1')).focus(); else e.focus(); }
   function processCode(code, source) {
     code = String(code || '').trim(); if (!code) { toast('Bitte scanne oder tippe zuerst einen Code.'); return; }
     readScan(); const inn = U.scanMode === 'in', q = U.scanQty; let msg = '';
     change(() => {
-      let p = S.products.find(x => same(x.barcode, code) || (x.altCodes || []).some(y => same(y, code))), created = false;
+      let p = owner(code), created = false;
       if (!p) { p = { id: uid('p'), name: 'Neuer Artikel ' + code.slice(-4), stock: 0, min: 0, barcode: code, altCodes: [] }; S.products.push(p); created = true; }
       const r = move(p, inn ? q : -q, inn ? 'Eingang' : 'Verbrauch', source, inn ? U.scanNote : '');
       if (inn) { const o = S.orders.find(x => x.pid === p.id && x.ordered); if (o) { o.qty -= q; if (o.qty <= 0) S.orders = S.orders.filter(x => x !== o); } }
@@ -545,21 +559,21 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     if (/^(EAN|UPC)/.test(x.format)) return /^\d+$/.test(x.text) && [8, 12, 13].includes(x.text.length) && checkOk(x.text) ? { code: x.text, need: x.text.length === 8 ? 3 : 2 } : null;
     return x.text.length < 4 ? null : { code: x.text, need: x.format === 'QRCode' ? 1 : 3 };
   }
-  function found(code, source) { stopCam(); if (navigator.vibrate) { try { navigator.vibrate(60); } catch (e) {} } processCode(code, source); }
+  function found(code, source, toField) { stopCam(); if (navigator.vibrate) { try { navigator.vibrate(60); } catch (e) {} } if (toField) fillCode(code); else processCode(code, source); }
   function stopStream() { if (cam && cam.stream) { cam.stream.getTracks().forEach(t => t.stop()); cam.stream = null; } }
-  function stopCam() { if (!cam) return; clearTimeout(cam.timer); clearTimeout(cam.hint); stopStream(); cam = null; const o = $('camOverlay'); if (o) o.remove(); }
+  function stopCam() { if (!cam) return; clearTimeout(cam.timer); clearTimeout(cam.hint); stopStream(); const f = cam.field; cam = null; const o = $('camOverlay'); if (o) o.remove(); if (f && $('scanb')) $('scanb').focus(); }
   function camFail(err) {
     stopCam(); const n = err && err.name;
     toast(n === 'NotAllowedError' ? 'Kamera nicht erlaubt. Erlaube den Zugriff im Browser oder nimm „Foto“.' : n === 'NotFoundError' ? 'Keine Kamera gefunden. Nimm „Foto“ oder tipp den Code ein.' : 'Die Kamera geht hier nicht. Nimm „Foto“ oder tipp den Code ein.');
   }
-  function startCam() {
+  function startCam(toField) {
     if (!canLiveCam()) { camFail(); return; } if (cam) return;
     const o = document.createElement('div'); o.id = 'camOverlay'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Barcode scannen');
     o.innerHTML = '<div class="cf"><video id="camVideo" playsinline autoplay muted></video><i aria-hidden="true"></i></div><p id="camHint" role="status">Kamera startet …</p>' +
       '<div class="wr"><button type="button" class="btn sec s" data-a="camlight" id="camLight" hidden>Licht an</button><button type="button" class="btn sec s" data-a="camzoom" id="camZoom" hidden></button><button type="button" class="btn sec s" data-a="camnext" id="camNext" hidden>Andere Kamera</button></div>' +
       '<div class="wr"><button type="button" class="btn sec s" data-a="camtype">Code eintippen</button><button type="button" class="btn pri s" data-a="camclose">Schließen</button></div>';
     document.body.appendChild(o); o.querySelector('[data-a=camclose]').focus();
-    cam = { last: '', n: 0, tick: 0, ids: [], light: false, zoom: 1, canvas: document.createElement('canvas') };
+    cam = { field: toField === true, last: '', n: 0, tick: 0, ids: [], light: false, zoom: 1, canvas: document.createElement('canvas') };
     openStream(null);
   }
   function openStream(id) {
@@ -590,7 +604,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
         const w = Math.min(v.videoWidth, v.videoHeight * 4 / 3), h = w * 3 / 4, k = Math.min(1, 1600 / w), c = me.canvas; c.width = Math.round(w * k); c.height = Math.round(h * k);
         const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(v, (v.videoWidth - w) / 2, (v.videoHeight - h) / 2, w, h, 0, 0, c.width, c.height);
         const r = await readCode(x.getImageData(0, 0, c.width, c.height), me.tick++ % 2); if (cam !== me) return;
-        if (r) { if (r.code === me.last) me.n++; else { me.last = r.code; me.n = 1; } if (me.n >= r.need) { found(r.code, 'Kamera'); return; } }
+        if (r) { if (r.code === me.last) me.n++; else { me.last = r.code; me.n = 1; } if (me.n >= r.need) { found(r.code, 'Kamera', me.field); return; } }
       }
     } catch (e) {}
     if (cam === me) me.timer = setTimeout(() => scanFrame(me), 50);
@@ -599,11 +613,12 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     camlight() { const me = cam; if (!me || !me.track) return; me.track.applyConstraints({ advanced: [{ torch: !me.light }] }).then(() => { if (cam !== me) return; me.light = !me.light; $('camLight').textContent = me.light ? 'Licht aus' : 'Licht an'; }).catch(() => hint('Das Licht lässt sich hier nicht schalten.')); },
     camzoom() { const me = cam; if (!me || !me.track) return; const z = me.zoom > 1 ? 1 : 2; me.track.applyConstraints({ advanced: [{ zoom: z }] }).then(() => { if (cam === me) { me.zoom = z; zoomBtn(); } }).catch(() => {}); },
     camnext() { const me = cam; if (!me || me.ids.length < 2) return; clearTimeout(me.timer); const id = me.ids[(me.ids.indexOf(me.id) + 1) % me.ids.length]; stopStream(); me.track = null; me.id = id; me.last = ''; hint('Kamera wechselt …'); openStream(id); },
-    camtype() { stopCam(); $('scancode').focus(); }
+    camtype() { const f = cam && cam.field; stopCam(); $(f ? 'e2' : 'scancode').focus(); }
   };
-  async function decodePhoto(file) {
-    U.lastScan = { busy: true }; jumpToResult = true; render();
-    const fail = (long, short) => { U.lastScan = { error: long }; jumpToResult = true; render(); toast(short); };
+  async function decodePhoto(file, toField) {
+    const note = t => { if ($('e2m')) { $('e2m').className = 'sm'; $('e2m').textContent = t; } };
+    if (toField) note('Foto wird gelesen …'); else { U.lastScan = { busy: true }; jumpToResult = true; render(); }
+    const fail = (long, short) => { if (toField) { note(short + ' ' + (long === short ? '' : long)); return; } U.lastScan = { error: long }; jumpToResult = true; render(); toast(short); };
     const url = URL.createObjectURL(file), img = new Image();
     try { await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = url; }); } catch (e) { URL.revokeObjectURL(url); fail('Das Foto konnte nicht geöffnet werden.', 'Das Foto konnte nicht geöffnet werden.'); return; }
     let hit = null;
@@ -615,7 +630,8 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
       }
     } catch (e) {}
     URL.revokeObjectURL(url);
-    if (hit) found(hit.code, 'Foto'); else fail('Geh näher ran, halte den Barcode scharf und sorge für gutes Licht. Oder tipp die Zahlen unter dem Strichcode ein.', 'Kein Barcode erkannt.');
+    if (toField && !$('e2m')) return;
+    if (hit) found(hit.code, 'Foto', toField); else fail('Geh näher ran, halte den Barcode scharf und sorge für gutes Licht. Oder tipp die Zahlen unter dem Strichcode ein.', 'Kein Barcode erkannt.');
   }
 
   function download(name, text, type) { const u = URL.createObjectURL(new Blob([text], { type })), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
@@ -635,7 +651,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     staff(d) { const s = staffBy(d.id); s.name = val('e1'); s.role = val('e2') || 'Team'; return s.name + ' gespeichert'; },
     cust(d) { const c = S.customers.find(x => x.id === d.id); c.name = val('e1'); c.stamps = Math.min(10, int(val('e2'), 0)); c.visits = int(val('e3'), 0); return c.name + ' gespeichert'; },
     product(d) {
-      const n = val('e1'), code = val('e2'), st = int(val('e3'), 0), mi = int(val('e4'), 0), dup = code && S.products.find(x => x.id !== d.id && (x.barcode === code || (x.altCodes || []).includes(code)));
+      const n = val('e1'), code = val('e2'), st = int(val('e3'), 0), mi = int(val('e4'), 0), dup = code && owner(code, d.id);
       if (dup) { toast('Dieser Barcode gehört schon zu ' + dup.name + '.'); return false; }
       let p = byId(d.id); if (!p) { p = { id: uid('p'), name: n, stock: 0, min: mi, barcode: code, altCodes: [] }; S.products.push(p); move(p, st, 'Eingang', 'manuell', 'Anfangsbestand'); return n + ' angelegt'; }
       S.movements.forEach(m => { if (m.name === p.name) m.name = n; }); p.name = n; p.barcode = code; p.min = mi; move(p, st - p.stock, 'Korrektur', 'manuell'); if (U.pending === p.id) U.pending = ''; return n + ' gespeichert';
@@ -669,7 +685,7 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
     sick() { const c = readShift(); if (c) { c.sick = true; setShift(c); } }, well() { const c = readShift(); if (c) setShift(c); }, free() { setShift(null); },
     copyweek(b) { const m = U.week; if (hasPlan(m) && !sure(b, 'Plan ersetzen? Nochmal tippen')) return; change(() => { S.staff.forEach(s => { const p = S.plan[s.id] = S.plan[s.id] || {}; week(m).forEach(d => { const c = p[add(d, -7)]; if (c) p[d] = { s: c.s, e: c.e }; else delete p[d]; delete S.changed[s.id + '|' + d]; }); }); S.planChanges = S.planChanges.filter(c => c.week !== m); log('Schichtplan', 'KW ' + kw(m) + ' aus der Vorwoche übernommen'); }, 'KW ' + kw(add(m, -7)) + ' übernommen'); },
     seen() { const W = week(U.week); change(() => { S.planChanges = S.planChanges.filter(c => c.week !== U.week); Object.keys(S.changed).forEach(k => { if (W.includes(k.split('|')[1])) delete S.changed[k]; }); }, 'Als gesehen markiert'); },
-    cam: () => { readScan(); startCam(); }, camclose: () => stopCam(), camlight: () => CAM.camlight(), camzoom: () => CAM.camzoom(), camnext: () => CAM.camnext(), camtype: () => CAM.camtype(), csv, later() { U.pending = ''; render(); },
+    cam: () => { readScan(); startCam(); }, camfield: () => startCam(true), camclose: () => stopCam(), camlight: () => CAM.camlight(), camzoom: () => CAM.camzoom(), camnext: () => CAM.camnext(), camtype: () => CAM.camtype(), csv, later() { U.pending = ''; render(); },
     assign() { const a = byId(U.pending), b = byId($('npto').value); if (!a || !b) return; change(() => { b.stock += a.stock; b.altCodes = (b.altCodes || []).concat(a.barcode); S.movements.forEach(m => { if (m.name === a.name) m.name = b.name; }); S.products = S.products.filter(p => p !== a); U.pending = ''; U.lastScan = null; }, 'Zusammengeführt mit ' + b.name); },
     copylist() { const t = 'Bestellung:\n' + S.orders.filter(o => !o.ordered).map(o => '- ' + o.qty + ' x ' + byId(o.pid).name).join('\n'); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Liste kopiert. Jetzt in eine Nachricht einfügen.')).catch(() => toast('Kopieren geht hier leider nicht.')); },
     backup() { S.lastBackup = today(); const d = Object.assign({}, S); download('kombuese-backup-' + today() + '.json', JSON.stringify(d, null, 2), 'application/json'); save(); render(); toast('Backup gespeichert. Leg die Datei an einen sicheren Ort.'); },
@@ -700,13 +716,17 @@ In order to be iterable, non-array objects must have a [Symbol.iterator]() metho
   document.addEventListener('change', e => {
     const t = e.target;
     if (t.id === 'shs' || t.id === 'she') dur();
+    else if (t.id === 'e2' && $('e2m')) codeInfo();
+    else if (t.id === 'photo2') { const f = t.files[0]; t.value = ''; if (f) decodePhoto(f, true); }
     else if (t.dataset.dead) { const d = S.deadlines.find(x => x.id === t.dataset.dead); change(() => { S.deadlines = S.deadlines.filter(x => x !== d); log('Fristen', d.what + ' erledigt'); }, 'Erledigt: ' + d.what); }
     else if (t.id === 'photo') { readScan(); const f = t.files[0]; t.value = ''; if (f) decodePhoto(f); }
     else if (t.id === 'restore') { const f = t.files[0]; t.value = ''; if (!f) return; f.text().then(x => { const d = JSON.parse(x); if (!Array.isArray(d.products) || !Array.isArray(d.customers)) throw 0; change(() => { S = norm(d); }, 'Backup geladen'); }).catch(() => toast('Die Datei ist kein gültiges Backup.')); }
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && $('camOverlay')) stopCam(); else if (e.key === 'Escape' && U.dlg) closeDlg();
-    if (e.key === 'Tab' && U.dlg) { const f = [...$('ov').querySelectorAll('button,input,select')], a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+    // Handscanner schicken nach dem Code ein Enter. Fehlt der Name noch, springt der Cursor dorthin, statt zu speichern
+    if (e.key === 'Enter' && e.target.id === 'e2' && $('e2m') && val('e2') && !val('e1')) { e.preventDefault(); if (codeInfo()) $('e1').focus(); }
+    if (e.key === 'Tab' && (U.dlg || cam)) { const f = [...$(cam ? 'camOverlay' : 'ov').querySelectorAll('button,input,select')].filter(x => x.offsetParent), a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
   });
   // Zweiter Tab geöffnet? Dann den neuesten Stand übernehmen, statt ihn zu überschreiben
   addEventListener('storage', e => { if (e.key === KEY && e.newValue) { try { S = norm(JSON.parse(e.newValue)); undo = null; render(); } catch (x) {} } });
