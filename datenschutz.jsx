@@ -2,13 +2,14 @@ mount(
 <LegalPage label="Rechtliches" title="Datenschutz">
 <LH>1. Verantwortlicher</LH>
 <p>Pixelmöwe – Patrick Kunde<br/>c/o Online-Impressum 1336<br/>Europaring 90<br/>53757 Sankt Augustin</p>
-<p>E-Mail: <a href="mailto:hallo@pixelmoewe.de">hallo@pixelmoewe.de</a></p>
+<p>E-Mail: <a href="mailto:hallo@pixelmoewe.de">hallo@pixelmoewe.de</a><br/>Telefon: <a href="tel:+4915170212965">+49 151 70212965</a></p>
 <LH>2. Das Wichtigste in Kürze</LH>
 <ul><li>Keine Cookies</li><li>Nur eine anonyme Reichweitenmessung ohne Cookies mit Pirsch, Server in Deutschland (siehe Punkt 8)</li><li>Keine sonstigen Drittanbieter-Inhalte</li><li>Schrift und Bilder sind eingebettet</li><li>Wenn Sie das Feedback-Formular zu Kombüse absenden, werden Ihre Angaben über den Formular-Dienst Formspark übermittelt und in der EU gespeichert (siehe Punkt 6).</li></ul>
 <LH>3. Hosting</LH>
 <p>Diese Website wird bei GitHub Pages gehostet (GitHub, Inc., USA). Beim Aufruf der Seite verarbeitet GitHub Server-Logfiles. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Die Übermittlung in die USA stützt sich auf das EU-US Data Privacy Framework.</p>
-<LH>4. Kontakt per E-Mail</LH>
+<LH>4. Kontakt per E-Mail und Telefon</LH>
 <p>E-Mails laufen über Zoho Mail und werden in EU-Rechenzentren der Zoho Corporation B.V. (Utrecht) verarbeitet. Mit Zoho besteht eine Auftragsverarbeitung nach Art. 28 DSGVO.</p>
+<p>Wenn Sie mich anrufen oder mir eine Nachricht auf der Mailbox hinterlassen, verarbeite ich Ihre Rufnummer, den Zeitpunkt des Anrufs und die Angaben, die Sie mir machen, um Ihr Anliegen zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit es um einen Vertrag oder dessen Anbahnung geht, sonst Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen). Ich lösche die Angaben, sobald Ihr Anliegen erledigt ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
 <LH>5. Kombüse-Demo</LH>
 <p>Die Demo von Kombüse läuft vollständig in Ihrem Browser. Alles, was Sie dort eintragen (z. B. Schichten, Lagerbestände, Kundennamen), wird ausschließlich lokal auf Ihrem Gerät im Speicher Ihres Browsers (Local Storage) abgelegt und nicht an mich oder Dritte übertragen. Sie können diese Daten jederzeit über „Demo zurücksetzen“ oder durch Löschen der Browserdaten entfernen.</p>
 <p>Die Speicherung im Browser ist technisch erforderlich, damit die Demo Ihre Eingaben behält (§ 25 Abs. 2 Nr. 2 TDDDG). Wenn Sie die Scan-Funktion nutzen, fragt Ihr Browser vorher nach Zugriff auf die Kamera. Kamerabild und Fotos werden nur auf Ihrem Gerät ausgewertet und nicht hochgeladen oder gespeichert.</p>

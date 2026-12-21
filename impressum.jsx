@@ -3,8 +3,7 @@ mount(
 <LH>Angaben gemäß § 5 DDG</LH>
 <p>Pixelmöwe – Patrick Kunde<br/>c/o Online-Impressum 1336<br/>Europaring 90<br/>53757 Sankt Augustin</p>
 <LH>Kontakt</LH>
-<p>E-Mail: <a href="mailto:hallo@pixelmoewe.de">hallo@pixelmoewe.de</a></p>
-<p className="note">Offen: Ein zweiter Kontaktweg (z. B. Telefonnummer) ist noch nachzutragen.</p>
+<p>E-Mail: <a href="mailto:hallo@pixelmoewe.de">hallo@pixelmoewe.de</a><br/>Telefon: <a href="tel:+4915170212965">+49 151 70212965</a></p>
 <LH>Umsatzsteuer</LH>
 <p>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung).</p>
 <LH>Verbraucherstreitbeilegung</LH>
