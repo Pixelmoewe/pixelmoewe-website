@@ -167,6 +167,14 @@ html[data-theme=dark] input[type=text],html[data-theme=dark] input[type=email],h
 <label><input type="radio" name="nutzen" value="Eher nicht"> Eher nicht</label>
 </div></div>
 </div>
+<div class="field"><span class="legend" id="bau-l">Welche Bausteine würdest du behalten? <span class="hint">(mehrere möglich)</span></span>
+<div class="choices" role="group" aria-labelledby="bau-l">
+<label><input type="checkbox" name="bausteine" value="Schichtplan"> Schichtplan</label>
+<label><input type="checkbox" name="bausteine" value="Lager"> Lager</label>
+<label><input type="checkbox" name="bausteine" value="Treuekarte"> Treuekarte</label>
+<label><input type="checkbox" name="bausteine" value="Termine"> Termine</label>
+<label><input type="checkbox" name="bausteine" value="Fristen"> Fristen</label>
+</div></div>
 <div class="field"><label for="zeitfresser">Was ist dein größter Zeitfresser im Laden?</label>
 <textarea id="zeitfresser" name="zeitfresser" placeholder="z. B. Schichtplan abstimmen, Bestellungen, Inventur …"></textarea></div>
 <div class="field"><label for="fehlt">Was fehlt dir in Kombüse – oder was ist überflüssig?</label>
@@ -207,13 +215,13 @@ var FALLBACK_EMAIL = 'hallo@pixelmoewe.de';
     e.preventDefault();
     var fd = new FormData(form);
     if (fd.get('_gotcha')) return;
-    var any = ['laden', 'nutzen', 'zeitfresser', 'fehlt'].some(function (k) { return (fd.get(k) || '').trim(); });
+    var any = ['laden', 'nutzen', 'bausteine', 'zeitfresser', 'fehlt'].some(function (k) { return (fd.get(k) || '').trim(); });
     if (!any) { show('Beantworte bitte mindestens eine Frage.', false); return; }
     var mail = (fd.get('email') || '').trim();
     if (mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { show('Bitte prüf deine E-Mail-Adresse.', false); return; }
     if (mail && !fd.get('consent')) { show('Setz bitte den Haken, damit ich dich zum Test kontaktieren darf.', false); return; }
     if (!mail) fd.delete('consent');
-    var data = {}; fd.forEach(function (v, k) { if (k !== '_gotcha' && String(v).trim()) data[k] = v; });
+    var data = {}; fd.forEach(function (v, k) { if (k !== '_gotcha' && String(v).trim()) data[k] = data[k] ? data[k] + ', ' + v : v; });
     if (!FORM_ENDPOINT) {
       var body = Object.keys(data).map(function (k) { return k + ': ' + data[k]; }).join('\n');
       location.href = 'mailto:' + FALLBACK_EMAIL + '?subject=' + encodeURIComponent('Feedback zu Kombüse') + '&body=' + encodeURIComponent(body);
